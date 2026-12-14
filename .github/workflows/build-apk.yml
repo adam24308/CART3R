@@ -4,7 +4,8 @@ name: Build MyProject Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -40,12 +41,11 @@ jobs:
           pip install buildozer cython==0.29.36
 
       - name: Build APK
-       working-directory: .
         run: buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MyProject-Android-APK
-          path: MyProject_3_0/bin/*.apk
+          path: bin/*.apk
           if-no-files-found: error
